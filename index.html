@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITU LMS | Student Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="auth-section" class="auth-container">
+    <div class="auth-card">
+      <h1>ITU LMS</h1>
+      <p class="subtitle">Information Technology University — CS150 Student Project</p>
+      <div class="tabs">
+        <button id="tab-login" class="active">Login</button>
+        <button id="tab-register">Register</button>
+      </div>
+      <form id="auth-form">
+        <input type="text" id="auth-name" placeholder="Full Name" class="hidden" />
+        <input type="email" id="auth-email" placeholder="Email Address" required />
+        <input type="password" id="auth-password" placeholder="Password (min 6 chars)" required />
+        <button type="submit" id="auth-submit-btn">Login</button>
+      </form>
+      <p id="auth-error" class="error-msg"></p>
+      <p class="disclaimer">Student-developed project for CS150. Not an official ITU system.</p>
+    </div>
+  </div>
+
+  <div id="app-section" class="hidden">
+    <header class="navbar">
+      <div class="logo">ITU LMS</div>
+      <nav>
+        <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+        <button class="nav-btn" data-view="courses">Courses</button>
+        <button class="nav-btn" data-view="assignments">Assignments</button>
+      </nav>
+      <div class="user-info">
+        <span id="user-display"></span>
+        <button id="logout-btn" class="btn-outline">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="view-dashboard" class="view">
+        <h2>Dashboard</h2>
+        <div class="stats-grid">
+          <div class="stat-card"><h3>Total Courses</h3><p id="stat-courses">0</p></div>
+          <div class="stat-card"><h3>Total Assignments</h3><p id="stat-assignments">0</p></div>
+          <div class="stat-card"><h3>Completed</h3><p id="stat-completed">0</p></div>
+        </div>
+        <div class="dashboard-cols">
+          <div class="card">
+            <h3>Available Courses</h3>
+            <div id="dash-courses-list" class="list"></div>
+          </div>
+          <div class="card">
+            <h3>Upcoming Assignments</h3>
+            <div id="dash-assignments-list" class="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-courses" class="view hidden">
+        <h2>ITU Courses</h2>
+        <form id="add-course-form" class="card form-grid">
+          <h3>Add New Course</h3>
+          <input type="text" id="course-code" placeholder="Course Code (e.g., CS150)" required />
+          <input type="text" id="course-name" placeholder="Course Name (e.g., ICT & AI)" required />
+          <input type="text" id="course-instructor" placeholder="Instructor Name" required />
+          <input type="text" id="course-desc" placeholder="Short Description" required />
+          <button type="submit">Add Course</button>
+        </form>
+        <div id="courses-grid" class="cards-grid"></div>
+      </section>
+
+      <section id="view-course-details" class="view hidden">
+        <button id="back-to-courses" class="btn-outline">← Back to Courses</button>
+        <div id="course-detail-header" class="card"></div>
+        <form id="add-assignment-form" class="card form-grid">
+          <h3>Add Assignment to this Course</h3>
+          <input type="text" id="assign-title" placeholder="Assignment Title" required />
+          <input type="text" id="assign-desc" placeholder="Description" required />
+          <input type="date" id="assign-deadline" required />
+          <button type="submit">Create Assignment</button>
+        </form>
+        <div class="card">
+          <h3>Course Assignments</h3>
+          <div id="course-assignments-list" class="list"></div>
+        </div>
+      </section>
+
+      <section id="view-assignments" class="view hidden">
+        <h2>All Assignments</h2>
+        <div id="all-assignments-list" class="list"></div>
+      </section>
+    </main>
+
+    <footer>Student-developed project for Information Technology University (ITU) — CS150 Lab 14</footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
